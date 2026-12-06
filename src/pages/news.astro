@@ -1,0 +1,23 @@
+---
+import Base from '../layouts/Base.astro';
+import { posts, media, formatDate } from '../lib/content';
+import { renderMarkdown } from '../lib/markdown';
+---
+<Base title="お知らせ">
+  <h1>お知らせ</h1>
+  {posts.length === 0 ? (
+    <p class="muted">お知らせはありません。</p>
+  ) : (
+    posts.map((p, i) => {
+      const img = media(p.image);
+      return (
+        <article class="post" id={`post-${i + 1}`}>
+          <h2>{p.title}</h2>
+          <p><time datetime={p.date}>{formatDate(p.date)}</time></p>
+          {img && <img class="post-image" src={img.src} alt={img.alt} width={img.width} height={img.height} loading="lazy" decoding="async" />}
+          <div class="prose" set:html={renderMarkdown(p.body)} />
+        </article>
+      );
+    })
+  )}
+</Base>

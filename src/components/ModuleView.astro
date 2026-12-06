@@ -1,0 +1,16 @@
+---
+import type { ContentModule } from '@daigakus/shared/template';
+import { dedicatedModules } from '../lib/content';
+import Generic from './modules/Generic.astro';
+
+// モジュールの表示。テナントが追加したモジュールは「すべて」サイトに出す決まり（docs: ガイド §モジュール）。
+// 専用デザインを作るときは template.json の "modules" に id（例: "menu"）を書き、ここで分岐する:
+//   {dedicated && m.id === 'menu' ? <Menu module={m} /> : <Generic module={m} />}
+// 専用デザインが無いモジュールは汎用表示（schema の順に、入力のある値だけ）で出す。
+interface Props { module: ContentModule }
+const { module: m } = Astro.props;
+const dedicated = dedicatedModules.includes(m.id);
+---
+<div data-module={m.id} data-dedicated={dedicated ? 'true' : undefined}>
+  <Generic module={m} />
+</div>

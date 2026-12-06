@@ -1,0 +1,118 @@
+---
+// 外部ツール（フォーム・予約・EC）の公式埋め込み（docs/27）。
+// クリックするまで iframe を生成しない（外部送信はクリック後だけ）。URL はサーバー側で allowlist を検証済み。
+interface Props {
+  /** 埋め込み URL（allowlist に一致すること） */
+  url?: string;
+  /** 表示名（例: ご予約、お問い合わせ） */
+  label: string;
+  /** 補足（送信先・注意など） */
+  note?: string;
+  class?: string;
+}
+
+const { url, label, note, class: cls } = Astro.props;
+const embed = url && /^https:\/\//i.test(url) ? url : null;
+---
+
+{embed && (
+  <section class:list={['external-embed', cls]} data-external-embed data-external-embed-url={embed}>
+    <div class="external-embed__head">
+      <div>
+        <p class="external-embed__title">{label}</p>
+        {note && <p class="external-embed__note">{note}</p>}
+        <p class="external-embed__note">
+          「{label}を開く」を押すと外部サイトを読み込みます（外部事業者に接続します）。
+        </p>
+      </div>
+      <button type="button" class="external-embed__button">{label}を開く</button>
+    </div>
+    <div class="external-embed__frame" hidden></div>
+  </section>
+)}
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-external-embed]').forEach((el) => {
+    const button = el.querySelector('button');
+    const frame = el.querySelector<HTMLElement>('.external-embed__frame');
+    const head = el.querySelector<HTMLElement>('.external-embed__head');
+    if (!button || !frame) return;
+    button.addEventListener(
+      'click',
+      () => {
+        const src = el.dataset.externalEmbedUrl;
+        if (!src) return;
+        const iframe = document.createElement('iframe');
+        iframe.src = src;
+        iframe.title = button.textContent?.replace(/を開く$/, '') || '外部ツール';
+        iframe.loading = 'lazy';
+        iframe.referrerPolicy = 'no-referrer-when-downgrade';
+        iframe.setAttribute(
+          'sandbox',
+          'allow-forms allow-scripts allow-same-origin allow-popups allow-payment allow-top-navigation-by-user-activation'
+        );
+        iframe.setAttribute('allow', 'payment');
+        frame.appendChild(iframe);
+        frame.hidden = false;
+        head?.remove();
+        try {
+          iframe.focus();
+        } catch {
+          // フォーカスできなくても表示には影響しない
+        }
+      },
+      { once: true }
+    );
+  });
+</script>
+
+<style>
+  .external-embed {
+    margin-top: 1rem;
+    border: 1px solid #e5e7eb;
+    border-radius: 0.75rem;
+    padding: 1rem;
+    background: #fff;
+  }
+  .external-embed__head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+  }
+  .external-embed__title {
+    margin: 0;
+    font-weight: 700;
+  }
+  .external-embed__note {
+    margin: 0.25rem 0 0;
+    font-size: 0.8rem;
+    color: #6b7280;
+  }
+  .external-embed__button {
+    font: inherit;
+    cursor: pointer;
+    border: 1px solid currentColor;
+    background: transparent;
+    border-radius: 9999px;
+    padding: 0.4rem 0.9rem;
+  }
+  .external-embed__button:hover {
+    background: #f3f4f6;
+  }
+  .external-embed__frame {
+    position: relative;
+    margin-top: 0.75rem;
+    aspect-ratio: 4 / 3;
+    max-height: 40rem;
+    overflow: hidden;
+    border-radius: 0.5rem;
+    background: #f3f4f6;
+  }
+  .external-embed__frame iframe {
+    width: 100%;
+    height: 100%;
+    border: 0;
+  }
+</style>

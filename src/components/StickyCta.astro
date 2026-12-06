@@ -1,0 +1,19 @@
+---
+// 狭い画面の下部に固定する行動ボタン（CSS のみ。幅 720px 超では非表示）
+import { ctaButtons } from '../lib/content';
+---
+{ctaButtons.length > 0 && (
+  <nav class="sticky-cta" aria-label="お問い合わせ・予約">
+    <ul>
+      {ctaButtons.map((b, i) => (
+        <li>
+          <a
+            class={`button button--cta ${i === 0 ? '' : 'button--outline'}`}
+            href={b.href}
+            {...(b.external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+          >{b.label}{b.external && <span class="visually-hidden">（新しいタブで開きます）</span>}</a>
+        </li>
+      ))}
+    </ul>
+  </nav>
+)}

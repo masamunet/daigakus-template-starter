@@ -1,0 +1,49 @@
+---
+import Base from '../layouts/Base.astro';
+import Hours from '../components/Hours.astro';
+import LocationInfo from '../components/LocationInfo.astro';
+import { site, aboutLabel } from '../lib/content';
+import { renderMarkdown } from '../lib/markdown';
+
+const b = site.business;
+const rows = [
+  ['代表者', b.representative],
+  ['設立・開業', b.established],
+  ['資本金', b.capital],
+  ['従業員数・スタッフ数', b.employees],
+  ['事業内容', b.business],
+  ...(b.items ?? []).map((i) => [i.label, i.value] as const),
+].filter((r): r is [string, string] => Boolean(r[1]));
+const hasHours = (site.hours.rows?.length ?? 0) > 0 || Boolean(site.hours.holidays) || Boolean(site.hours.note);
+const l = site.location;
+const hasLocation = Boolean(l.postal_code || l.address || l.access || l.tel || l.fax || l.email || site.links.map_url || l.map_embed_url);
+---
+<Base title={aboutLabel}>
+  <h1>{aboutLabel}</h1>
+  {site.profile.description && <div class="prose lead" set:html={renderMarkdown(site.profile.description)} />}
+
+  {rows.length > 0 && (
+    <section aria-labelledby="biz-h">
+      <h2 id="biz-h">基本情報</h2>
+      <table class="table">
+        <tbody>
+          {rows.map(([k, v]) => (<tr><th scope="row">{k}</th><td class="pre">{v}</td></tr>))}
+        </tbody>
+      </table>
+    </section>
+  )}
+
+  {hasHours && (
+    <section aria-labelledby="hours-h">
+      <h2 id="hours-h">営業時間</h2>
+      <Hours />
+    </section>
+  )}
+
+  {hasLocation && (
+    <section aria-labelledby="loc-h">
+      <h2 id="loc-h">所在地・連絡先</h2>
+      <LocationInfo />
+    </section>
+  )}
+</Base>

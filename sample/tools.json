@@ -1,0 +1,45 @@
+{
+  "template": {
+    "id": "starter",
+    "version": "0.1.0"
+  },
+  "tenant": {
+    "slug": "tools",
+    "primaryHost": "tools.daigakus.com",
+    "formEndpoint": "https://app.daigakus.com/api/forms/tools"
+  },
+  "data": {},
+  "site": {
+    "profile": {
+      "name": "外部ツールのサンプル"
+    },
+    "contact": {
+      "enabled": true,
+      "mode": "external",
+      "embed_url": "https://docs.google.com/forms/d/e/EXAMPLE/viewform?embedded=true"
+    },
+    "tools": {
+      "intro": "ご予約とオンラインショップです。",
+      "items": [
+        {
+          "label": "ご予約",
+          "url": "https://calendly.com/example/30min",
+          "note": "30 分のご相談予約"
+        },
+        {
+          "label": "オンラインショップ",
+          "url": "https://example.thebase.in/"
+        },
+        {
+          "kind": "stripe_buy_button",
+          "label": "オンライン決済",
+          "stripe_buy_button_id": "buy_btn_1Example123",
+          "stripe_publishable_key": "pk_test_Example123",
+          "note": "Stripe の決済画面が開きます"
+        }
+      ]
+    }
+  },
+  "modules": [],
+  "media": {}
+}

@@ -1,0 +1,53 @@
+---
+import { moduleDisplaySections } from '@daigakus/shared/site';
+import type { ContentModule } from '@daigakus/shared/template';
+import DisplayValueView from './DisplayValueView.astro';
+import { isWidgetModule, moduleWidgetHtml } from '@daigakus/shared/module-widgets';
+import '@daigakus/shared/module-widgets.css';
+import { media } from '../../lib/content';
+
+// 専用デザインのないモジュールの汎用表示（schema の順に、入力のある値だけ）
+interface Props { module: ContentModule }
+const { module: m } = Astro.props;
+// フォトギャラリー・資料（PDF）は全テンプレート共通の表示（docs/15 §11）
+const widget = isWidgetModule(m.id) ? moduleWidgetHtml(m, media) : '';
+const sections = moduleDisplaySections(m).map((s) => ({
+  ...s,
+  lists: s.lists.map((l) => ({ ...l, rows: l.rows.filter((r) => r.length > 0) })).filter((l) => l.rows.length > 0),
+})).filter((s) => s.values.length > 0 || s.lists.length > 0);
+---
+{widget ? <Fragment set:html={widget} /> : (
+<>
+{sections.length === 0 && <p class="muted">準備中です。</p>}
+{sections.map((s) => (
+  <section class="generic">
+    {s.label !== m.name && <h2>{s.label}</h2>}
+    {s.values.length > 0 && (
+      <dl class="info">
+        {s.values.map((v) => (<><dt>{v.label}</dt><dd><DisplayValueView value={v} /></dd></>))}
+      </dl>
+    )}
+    {s.lists.map((l) => (
+      <>
+        <h3>{l.label}</h3>
+        <ul class="card-grid">
+          {l.rows.map((row) => (
+            <li class="card">
+              <div class="card-body">
+                <dl class="info info--compact">
+                  {row.map((v) => (<><dt>{v.label}</dt><dd><DisplayValueView value={v} /></dd></>))}
+                </dl>
+              </div>
+            </li>
+          ))}
+        </ul>
+      </>
+    ))}
+  </section>
+))}
+</>
+)}
+<script>
+  import { initModuleWidgets } from '@daigakus/shared/module-widgets-client';
+  initModuleWidgets();
+</script>

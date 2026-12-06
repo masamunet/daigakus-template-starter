@@ -1,0 +1,26 @@
+{
+  "name": "my-template",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "daigakus-template dev",
+    "build": "daigakus-template build --all",
+    "check": "daigakus-template check --typecheck",
+    "pack:zip": "daigakus-template pack",
+    "upload": "daigakus-template upload",
+    "update-sdk": "daigakus-template update-sdk"
+  },
+  "dependencies": {
+    "@daigakus/shared": "file:./vendor/daigakus-shared.tgz",
+    "astro": "^5.18.2",
+    "marked": "^18.1.0",
+    "sanitize-html": "^2.18.0"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.10",
+    "@types/node": "^22.0.0",
+    "@types/sanitize-html": "^2.16.2",
+    "typescript": "^5.6.0"
+  }
+}

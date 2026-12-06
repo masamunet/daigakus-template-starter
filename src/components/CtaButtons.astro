@@ -1,0 +1,23 @@
+---
+// 行動ボタン（site.cta）。variant: hero（トップ上部）/ final（トップ末尾）
+import { ctaButtons, ctaNote } from '../lib/content';
+
+interface Props { showNote?: boolean }
+const { showNote = true } = Astro.props;
+---
+{ctaButtons.length > 0 && (
+  <div class="cta">
+    <ul class="cta-buttons">
+      {ctaButtons.map((b, i) => (
+        <li>
+          <a
+            class={`button button--cta ${i === 0 ? '' : 'button--outline'}`}
+            href={b.href}
+            {...(b.external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+          >{b.label}{b.external && <span class="visually-hidden">（新しいタブで開きます）</span>}</a>
+        </li>
+      ))}
+    </ul>
+    {showNote && ctaNote && <p class="cta-note">{ctaNote}</p>}
+  </div>
+)}

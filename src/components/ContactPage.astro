@@ -1,0 +1,77 @@
+---
+import { site, tenant } from '../lib/content';
+import { renderMarkdown } from '../lib/markdown';
+import ExternalEmbed from './ExternalEmbed.astro';
+
+const c = site.contact;
+---
+<h1>お問い合わせ</h1>
+{c.intro && <div class="prose lead" set:html={renderMarkdown(c.intro)} />}
+{c.mode === 'external' ? (
+  <ExternalEmbed url={c.embed_url} label="お問い合わせ" note="外部のフォームを開きます。" />
+) : (
+  <>
+<noscript>
+  <p class="form-result muted">JavaScript が無効の場合、送信結果のメッセージは表示されません。送信後に開くページのアドレス末尾が「?sent=1」なら送信完了、「?error=1」なら入力内容に不備があります。</p>
+</noscript>
+<form class="form" method="post" action={tenant.formEndpoint} accept-charset="utf-8" data-thanks={c.thanks ?? ''}>
+  <p class="muted"><span class="req">*</span> は必須項目です。</p>
+
+  <div class="field">
+    <label for="f-name">お名前 <span class="req" aria-hidden="true">*</span></label>
+    <input id="f-name" name="name" type="text" autocomplete="name" required maxlength="100" />
+  </div>
+  <div class="field">
+    <label for="f-email">メールアドレス <span class="req" aria-hidden="true">*</span></label>
+    <input id="f-email" name="email" type="email" autocomplete="email" required maxlength="200" />
+  </div>
+  <div class="field">
+    <label for="f-phone">電話番号</label>
+    <input id="f-phone" name="phone" type="tel" autocomplete="tel" maxlength="30" />
+  </div>
+  <div class="field">
+    <label for="f-subject">件名</label>
+    <input id="f-subject" name="subject" type="text" maxlength="200" />
+  </div>
+  <div class="field">
+    <label for="f-body">お問い合わせ内容 <span class="req" aria-hidden="true">*</span></label>
+    <textarea id="f-body" name="body" rows="6" required maxlength="5000"></textarea>
+  </div>
+
+  <!-- ハニーポット: 人間には見えない。ボットが埋めたらサーバー側で破棄する -->
+  <div class="hp" aria-hidden="true">
+    <label for="f-website">このフィールドは空のままにしてください</label>
+    <input id="f-website" name="website" type="text" tabindex="-1" autocomplete="off" />
+  </div>
+
+  {site.privacy.enabled && (
+    <p class="muted privacy-note">個人情報の取り扱いは<a href="/legal/privacy/">プライバシーポリシー</a>をご覧ください。</p>
+  )}
+  <button type="submit" class="button">送信する</button>
+</form>
+
+<!-- 送信結果の表示。静的サイトのためビルド時にクエリは使わず、ブラウザ側で location.search を読む。
+     成功メッセージ（contact.thanks）は form の data-thanks 属性で渡し、textContent で挿入する（スクリプトへ文字列連結しない） -->
+<script is:inline>
+  (function () {
+    var form = document.querySelector('form.form');
+    if (!form) return;
+    var messages = {
+      sent: [form.getAttribute('data-thanks') || 'お問い合わせを送信しました。ありがとうございます。', 'form-result form-result--ok'],
+      error: ['送信に失敗しました。入力内容をご確認ください。', 'form-result form-result--error']
+    };
+    var params = new URLSearchParams(location.search);
+    var key = params.get('sent') === '1' ? 'sent' : params.get('error') === '1' ? 'error' : null;
+    if (!key) return;
+    var p = document.createElement('p');
+    p.setAttribute('role', 'status');
+    p.className = messages[key][1];
+    p.tabIndex = -1;
+    p.style.whiteSpace = 'pre-line';
+    p.textContent = messages[key][0];
+    form.parentNode.insertBefore(p, form);
+    p.focus({ preventScroll: false });
+  })();
+</script>
+  </>
+)}

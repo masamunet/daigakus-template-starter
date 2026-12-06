@@ -1,0 +1,129 @@
+---
+// Google マップの公式埋め込み（クリックで読み込む）。
+// テンプレート内で自由に iframe を書かず、この部品を使う（docs/06・docs/08 §4）。
+import { isGoogleMapsEmbedUrl } from '@daigakus/shared/site';
+
+interface Props {
+  /** site.location.map_embed_url（Google マップの「地図を埋め込む」URL） */
+  embedUrl?: string;
+  /** site.links.map_url（Google マップで開くリンク） */
+  mapUrl?: string;
+  /** 住所（表示・読み上げ用） */
+  address?: string;
+  class?: string;
+}
+
+const { embedUrl, mapUrl, address, class: cls } = Astro.props;
+const embed = embedUrl && isGoogleMapsEmbedUrl(embedUrl) ? embedUrl : null;
+---
+
+{embed && (
+  <div class:list={['map-embed', cls]} data-map-embed={embed}>
+    <div class="map-embed__head">
+      <div>
+        <p class="map-embed__title">地図</p>
+        {address && <p class="map-embed__address">{address}</p>}
+        <p class="map-embed__note">
+          「地図を表示」を押すと Google マップを読み込みます（Google に接続します）。
+        </p>
+      </div>
+      <button type="button" class="map-embed__button">地図を表示</button>
+    </div>
+    <div class="map-embed__frame" hidden></div>
+    {mapUrl && (
+      <p class="map-embed__link">
+        <a href={mapUrl} target="_blank" rel="noopener noreferrer"
+          >Google マップで開く<span class="visually-hidden">（新しいタブで開きます）</span></a
+        >
+      </p>
+    )}
+  </div>
+)}
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-map-embed]').forEach((el) => {
+    const button = el.querySelector('button');
+    const frame = el.querySelector<HTMLElement>('.map-embed__frame');
+    const head = el.querySelector<HTMLElement>('.map-embed__head');
+    if (!button || !frame) return;
+    button.addEventListener(
+      'click',
+      () => {
+        const src = el.dataset.mapEmbed;
+        if (!src) return;
+        const iframe = document.createElement('iframe');
+        iframe.src = src;
+        iframe.title = 'Google マップ';
+        iframe.loading = 'lazy';
+        iframe.referrerPolicy = 'no-referrer-when-downgrade';
+        iframe.setAttribute('allowfullscreen', '');
+        frame.appendChild(iframe);
+        frame.hidden = false;
+        head?.remove();
+        try {
+          iframe.focus();
+        } catch {
+          // フォーカスできなくても表示には影響しない
+        }
+      },
+      { once: true }
+    );
+  });
+</script>
+
+<style>
+  .map-embed {
+    margin-top: 1rem;
+    border: 1px solid #e5e7eb;
+    border-radius: 0.75rem;
+    padding: 1rem;
+    background: #fff;
+  }
+  .map-embed__head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+  }
+  .map-embed__title {
+    margin: 0;
+    font-weight: 700;
+  }
+  .map-embed__address {
+    margin: 0.25rem 0 0;
+  }
+  .map-embed__note {
+    margin: 0.25rem 0 0;
+    font-size: 0.8rem;
+    color: #6b7280;
+  }
+  .map-embed__button {
+    font: inherit;
+    cursor: pointer;
+    border: 1px solid currentColor;
+    background: transparent;
+    border-radius: 9999px;
+    padding: 0.4rem 0.9rem;
+  }
+  .map-embed__button:hover {
+    background: #f3f4f6;
+  }
+  .map-embed__frame {
+    position: relative;
+    margin-top: 0.75rem;
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    border-radius: 0.5rem;
+    background: #f3f4f6;
+  }
+  .map-embed__frame iframe {
+    width: 100%;
+    height: 100%;
+    border: 0;
+  }
+  .map-embed__link {
+    margin: 0.5rem 0 0;
+    font-size: 0.85rem;
+  }
+</style>

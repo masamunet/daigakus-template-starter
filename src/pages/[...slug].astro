@@ -1,0 +1,96 @@
+---
+// 条件付きのページ（問い合わせ・FAQ・法規ページ・モジュール）。存在するものだけ getStaticPaths で出力する。
+import Base from '../layouts/Base.astro';
+import ContactPage from '../components/ContactPage.astro';
+import ExternalEmbed from '../components/ExternalEmbed.astro';
+import StripeBuyButton from '../components/StripeBuyButton.astro';
+import ModuleView from '../components/ModuleView.astro';
+import { site, pageModules, hasFaq, contactEnabled, faqGroups, extras } from '../lib/content';
+import { renderMarkdown } from '../lib/markdown';
+import type { BlockPage } from '@daigakus/shared/pages';
+import type { ContentModule } from '@daigakus/shared/template';
+
+type Props = {
+  kind: 'faq' | 'contact' | 'tools' | 'privacy' | 'terms' | 'tokushoho' | 'module' | 'custom';
+  module?: ContentModule;
+  customPage?: BlockPage;
+  customPath?: string;
+};
+
+export function getStaticPaths() {
+  const paths: { params: { slug: string }; props: Props }[] = [];
+  if (hasFaq) paths.push({ params: { slug: 'faq' }, props: { kind: 'faq' } });
+  if (contactEnabled) paths.push({ params: { slug: 'contact' }, props: { kind: 'contact' } });
+  if ((site.tools.items ?? []).length > 0) paths.push({ params: { slug: 'tools' }, props: { kind: 'tools' } });
+  if (site.privacy.enabled) paths.push({ params: { slug: 'legal/privacy' }, props: { kind: 'privacy' } });
+  if (site.terms.enabled) paths.push({ params: { slug: 'legal/terms' }, props: { kind: 'terms' } });
+  if (site.tokushoho.enabled) paths.push({ params: { slug: 'legal/tokushoho' }, props: { kind: 'tokushoho' } });
+  for (const m of pageModules) paths.push({ params: { slug: m.id }, props: { kind: 'module', module: m } });
+  for (const c of extras.customPages) {
+    paths.push({ params: { slug: c.slug }, props: { kind: 'custom', customPage: c.page, customPath: c.path } });
+  }
+  return paths;
+}
+
+const { kind, module: mod, customPage, customPath } = Astro.props;
+const title =
+  kind === 'faq' ? 'よくある質問'
+  : kind === 'contact' ? 'お問い合わせ'
+  : kind === 'tools' ? '外部ツール'
+  : kind === 'privacy' ? 'プライバシーポリシー'
+  : kind === 'terms' ? '利用規約'
+  : kind === 'tokushoho' ? '特定商取引法に基づく表記'
+  : kind === 'custom' ? (customPage?.seo.title.trim() || customPage?.title || '')
+  : (mod?.name ?? '');
+---
+<Base title={title} description={kind === 'custom' ? customPage?.seo.description : undefined} noindex={kind === 'custom' && customPage ? (customPage.seo.noindex || (customPage.status ?? 'published') !== 'published') : false} noSticky={kind === 'contact'}>
+  {kind === 'contact' && <ContactPage />}
+
+  {kind === 'tools' && (
+    <>
+      <h1>外部ツール</h1>
+      {site.tools.intro && <div class="prose lead" set:html={renderMarkdown(site.tools.intro)} />}
+      {(site.tools.items ?? []).map((it) =>
+        it.kind === 'stripe_buy_button' ? (
+          <StripeBuyButton label={it.label} buyButtonId={it.stripe_buy_button_id} publishableKey={it.stripe_publishable_key} note={it.note} />
+        ) : (
+          <ExternalEmbed url={it.url} label={it.label} note={it.note} />
+        )
+      )}
+    </>
+  )}
+
+  {kind === 'faq' && (
+    <>
+      <h1>よくある質問</h1>
+      {site.faq.intro && <p class="lead pre">{site.faq.intro}</p>}
+      {faqGroups().map((g) => (
+        <section class="group">
+          {g.category && <h2>{g.category}</h2>}
+          {g.items.map((it) => (
+            <details class="faq">
+              <summary>{it.question}</summary>
+              <div class="prose" set:html={renderMarkdown(it.answer)} />
+            </details>
+          ))}
+        </section>
+      ))}
+    </>
+  )}
+
+  {kind === 'privacy' && (<><h1>{title}</h1><div class="prose" set:html={renderMarkdown(site.privacy.body)} /></>)}
+  {kind === 'terms' && (<><h1>{title}</h1><div class="prose" set:html={renderMarkdown(site.terms.body)} /></>)}
+  {kind === 'tokushoho' && (
+    <>
+      <h1>{title}</h1>
+      <table class="table">
+        <tbody>
+          {(site.tokushoho.items ?? []).map((i) => (<tr><th scope="row">{i.label}</th><td class="pre">{i.value}</td></tr>))}
+        </tbody>
+      </table>
+    </>
+  )}
+
+  {kind === 'module' && mod && (<><h1>{mod.name}</h1><ModuleView module={mod} /></>)}
+  {kind === 'custom' && customPage && (<Fragment set:html={extras.renderCustomPage(customPage, customPath ?? '/')} />)}
+</Base>

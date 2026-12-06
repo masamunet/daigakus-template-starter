@@ -1,0 +1,17 @@
+---
+import type { DisplayValue } from '@daigakus/shared/site';
+import { media, safeHttpUrl } from '../../lib/content';
+import { renderMarkdown } from '../../lib/markdown';
+import { fileLinkHtml } from '@daigakus/shared/module-widgets';
+
+interface Props { value: DisplayValue }
+const { value: v } = Astro.props;
+const img = v.kind === 'image' ? media(v.mediaId) : undefined;
+const href = v.kind === 'url' ? safeHttpUrl(v.value) : null;
+const file = v.kind === 'file' ? fileLinkHtml(v.mediaId, v.label, media) : '';
+---
+{v.kind === 'text' && <span class="pre">{v.value}</span>}
+{v.kind === 'markdown' && <div class="prose" set:html={renderMarkdown(v.value)} />}
+{img && <img src={img.src} alt={img.alt} width={img.width} height={img.height} loading="lazy" decoding="async" class="generic-img" />}
+{href && <a href={href} target="_blank" rel="noopener noreferrer">{href}</a>}
+{file && <Fragment set:html={file} />}

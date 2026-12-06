@@ -1,0 +1,7 @@
+---
+import Base from '../../layouts/Base.astro';
+import { extras } from '../../lib/content';
+---
+<Base title="記事">
+  <Fragment set:html={extras.renderArticlesIndex()} />
+</Base>

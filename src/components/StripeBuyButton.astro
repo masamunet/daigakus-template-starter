@@ -1,0 +1,118 @@
+---
+// Stripe Buy Button（公式スニペット。docs/27）。クリックするまで stripe.js を読み込まない。
+interface Props {
+  label: string;
+  buyButtonId?: string;
+  publishableKey?: string;
+  note?: string;
+  class?: string;
+}
+
+const { label, buyButtonId, publishableKey, note, class: cls } = Astro.props;
+const id = buyButtonId?.trim() ?? '';
+const pk = publishableKey?.trim() ?? '';
+const valid = /^buy_btn_[A-Za-z0-9]+$/.test(id) && /^pk_(test|live)_[A-Za-z0-9]+$/.test(pk);
+---
+
+{valid && (
+  <section
+    class:list={['external-embed', cls]}
+    data-external-embed
+    data-stripe-buy-button
+    data-buy-button-id={id}
+    data-publishable-key={pk}
+  >
+    <div class="external-embed__head">
+      <div>
+        <p class="external-embed__title">{label}</p>
+        {note && <p class="external-embed__note">{note}</p>}
+        <p class="external-embed__note">
+          「{label}を開く」を押すと Stripe の決済画面を読み込みます（Stripe に接続します）。
+        </p>
+      </div>
+      <button type="button" class="external-embed__button">{label}を開く</button>
+    </div>
+    <div class="external-embed__frame external-embed__frame--auto" hidden></div>
+  </section>
+)}
+
+<script>
+  const STRIPE_SCRIPT = 'https://js.stripe.com/v3/buy-button.js';
+  function loadStripe(onload: () => void) {
+    if (document.querySelector(`script[src="${STRIPE_SCRIPT}"]`)) {
+      onload();
+      return;
+    }
+    const script = document.createElement('script');
+    script.src = STRIPE_SCRIPT;
+    script.async = true;
+    script.onload = onload;
+    document.head.appendChild(script);
+  }
+  document.querySelectorAll<HTMLElement>('[data-stripe-buy-button]').forEach((el) => {
+    const button = el.querySelector('button');
+    const frame = el.querySelector<HTMLElement>('.external-embed__frame');
+    const head = el.querySelector<HTMLElement>('.external-embed__head');
+    if (!button || !frame) return;
+    button.addEventListener(
+      'click',
+      () => {
+        const id = el.dataset.buyButtonId;
+        const pk = el.dataset.publishableKey;
+        if (!id || !pk) return;
+        loadStripe(() => {
+          const widget = document.createElement('stripe-buy-button');
+          widget.setAttribute('buy-button-id', id);
+          widget.setAttribute('publishable-key', pk);
+          frame.appendChild(widget);
+          frame.hidden = false;
+          head?.remove();
+        });
+      },
+      { once: true }
+    );
+  });
+</script>
+
+<style>
+  .external-embed {
+    margin-top: 1rem;
+    border: 1px solid #e5e7eb;
+    border-radius: 0.75rem;
+    padding: 1rem;
+    background: #fff;
+  }
+  .external-embed__head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+  }
+  .external-embed__title {
+    margin: 0;
+    font-weight: 700;
+  }
+  .external-embed__note {
+    margin: 0.25rem 0 0;
+    font-size: 0.8rem;
+    color: #6b7280;
+  }
+  .external-embed__button {
+    font: inherit;
+    cursor: pointer;
+    border: 1px solid currentColor;
+    background: transparent;
+    border-radius: 9999px;
+    padding: 0.4rem 0.9rem;
+  }
+  .external-embed__button:hover {
+    background: #f3f4f6;
+  }
+  .external-embed__frame {
+    margin-top: 0.75rem;
+  }
+  .external-embed__frame--auto {
+    min-height: 0;
+  }
+</style>

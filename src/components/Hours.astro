@@ -1,0 +1,26 @@
+---
+import { site } from '../lib/content';
+
+const { rows = [], holidays, note } = site.hours;
+const has = rows.length > 0 || Boolean(holidays) || Boolean(note);
+---
+{has && (
+  <>
+    {rows.length > 0 && (
+      <table class="table">
+        <caption class="visually-hidden">営業時間</caption>
+        <tbody>
+          {rows.map((r) => (
+            <tr>
+              <th scope="row">{r.days}</th>
+              <td>{r.time}{r.note && <span class="muted"> （{r.note}）</span>}</td>
+            </tr>
+          ))}
+          {holidays && (<tr><th scope="row">定休日</th><td>{holidays}</td></tr>)}
+        </tbody>
+      </table>
+    )}
+    {rows.length === 0 && holidays && <p>定休日: {holidays}</p>}
+    {note && <p class="muted pre">{note}</p>}
+  </>
+)}

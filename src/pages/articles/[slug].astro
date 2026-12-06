@@ -1,0 +1,21 @@
+---
+import type { ArticleDoc } from '@daigakus/shared/articles';
+import Base from '../../layouts/Base.astro';
+import { extras } from '../../lib/content';
+
+export function getStaticPaths() {
+  return extras.publishedArticles.map((article) => ({
+    params: { slug: article.slug },
+    props: { article },
+  }));
+}
+
+interface Props {
+  article: ArticleDoc;
+}
+
+const { article } = Astro.props;
+---
+<Base title={article.title} description={article.excerpt} noindex={article.seoNoindex}>
+  <Fragment set:html={extras.renderArticleDetail(article)} />
+</Base>

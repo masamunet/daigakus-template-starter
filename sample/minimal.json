@@ -1,0 +1,19 @@
+{
+  "template": {
+    "id": "starter",
+    "version": "0.1.0"
+  },
+  "tenant": {
+    "slug": "minimal",
+    "primaryHost": "minimal.daigakus.com",
+    "formEndpoint": "https://app.daigakus.com/api/forms/minimal"
+  },
+  "data": {},
+  "site": {
+    "profile": {
+      "name": "最小のサンプル"
+    }
+  },
+  "modules": [],
+  "media": {}
+}

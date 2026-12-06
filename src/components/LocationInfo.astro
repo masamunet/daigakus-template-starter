@@ -1,0 +1,30 @@
+---
+import { site, safeHttpUrl, telHref, mailHref } from '../lib/content';
+import MapEmbed from './MapEmbed.astro';
+
+interface Props { summary?: boolean }
+const { summary = false } = Astro.props;
+const l = site.location;
+const tel = telHref(l.tel);
+const mail = mailHref(l.email);
+const mapUrl = safeHttpUrl(site.links.map_url);
+const mapAddress = [l.postal_code && `〒${l.postal_code}`, l.address].filter(Boolean).join(' ');
+const has = Boolean(l.postal_code || l.address || l.access || l.tel || (!summary && (l.fax || l.email)) || mapUrl || l.map_embed_url);
+---
+{has && (
+  <>
+    <dl class="info">
+      {(l.postal_code || l.address) && (
+        <><dt>住所</dt><dd class="pre">{l.postal_code && `〒${l.postal_code}\n`}{l.address}</dd></>
+      )}
+      {l.access && (<><dt>アクセス</dt><dd class="pre">{l.access}</dd></>)}
+      {l.tel && (<><dt>電話</dt><dd>{tel ? <a href={tel}>{l.tel}</a> : l.tel}</dd></>)}
+      {!summary && l.fax && (<><dt>FAX</dt><dd>{l.fax}</dd></>)}
+      {!summary && l.email && (<><dt>メール</dt><dd>{mail ? <a href={mail}>{l.email}</a> : l.email}</dd></>)}
+    </dl>
+    {mapUrl && (
+      <p><a class="button button--outline" href={mapUrl} target="_blank" rel="noopener noreferrer">Google マップで見る<span class="visually-hidden">（新しいタブで開きます）</span></a></p>
+    )}
+    <MapEmbed embedUrl={l.map_embed_url} mapUrl={mapUrl ?? undefined} address={mapAddress} />
+  </>
+)}

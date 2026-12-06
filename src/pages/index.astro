@@ -1,0 +1,135 @@
+---
+// トップページ。データが空のブロックは見出しごと出さない（テナントが入力していない項目で穴が空かないように）。
+import Base from '../layouts/Base.astro';
+import Hours from '../components/Hours.astro';
+import LocationInfo from '../components/LocationInfo.astro';
+import CtaButtons from '../components/CtaButtons.astro';
+import {
+  site, posts, ctaButtons, pageModules, showMainImage, media, formatDate, firstParagraph, safeHttpUrl, socialLinks, absUrl, absMedia,
+  pinned, features, aboutLabel,
+} from '../lib/content';
+import { renderMarkdown } from '../lib/markdown';
+
+const p = site.profile;
+const l = site.location;
+const logo = media(p.logo);
+const main = showMainImage ? media(p.main_image) : undefined;
+const mapUrl = safeHttpUrl(site.links.map_url);
+const excerpt = firstParagraph(p.description);
+const latest = posts.filter((n) => n !== pinned).slice(0, 3);
+const hasHours = (site.hours.rows?.length ?? 0) > 0 || Boolean(site.hours.holidays);
+const hasAccess = Boolean(l.address || l.tel || l.access);
+
+// 構造化データ（JSON-LD）。会社なら Organization、それ以外は LocalBusiness
+const mainImg = media(p.main_image);
+const jsonLd: Record<string, unknown> = {
+  '@context': 'https://schema.org',
+  '@type': p.kind === 'company' ? 'Organization' : 'LocalBusiness',
+  name: p.name,
+  ...(p.tagline ? { description: p.tagline } : {}),
+  ...(l.address ? { address: [l.postal_code && `〒${l.postal_code}`, l.address.replace(/\s*\n\s*/g, ' ')].filter(Boolean).join(' ') } : {}),
+  ...(l.tel ? { telephone: l.tel } : {}),
+  url: absUrl('/') ?? undefined,
+  ...(mainImg ? { image: absMedia(mainImg.src) ?? undefined } : {}),
+  ...(socialLinks.length > 0 ? { sameAs: socialLinks.map((s) => s.href) } : {}),
+};
+// </script> で閉じられないように < をエスケープする
+const jsonLdText = JSON.stringify(jsonLd).replace(/</g, '\\u003c');
+---
+<Base>
+  <script type="application/ld+json" slot="head" set:html={jsonLdText} />
+
+  {pinned && (
+    <aside class="notice" aria-label="重要なお知らせ">
+      <p class="notice-label">重要なお知らせ</p>
+      <p class="notice-meta"><time datetime={pinned.date}>{formatDate(pinned.date)}</time></p>
+      <p class="notice-title">{pinned.title}</p>
+      {pinned.body && <div class="prose notice-body" set:html={renderMarkdown(firstParagraph(pinned.body))} />}
+      <p class="notice-more"><a href="/news/">お知らせをすべて見る</a></p>
+    </aside>
+  )}
+
+  <section class="hero">
+    {logo && <img src={logo.src} alt={`${p.name}のロゴ`} class="hero-logo" width="72" height="72" />}
+    <h1>{p.name}</h1>
+    {p.tagline && <p class="tagline">{p.tagline}</p>}
+    <CtaButtons />
+    {mapUrl && (
+      <p class="hero-map"><a class="text-link" href={mapUrl} target="_blank" rel="noopener noreferrer">地図を開く<span class="visually-hidden">（新しいタブで開きます）</span></a></p>
+    )}
+    {main && <img class="hero-image" src={main.src} alt={main.alt} width={main.width} height={main.height} decoding="async" fetchpriority="high" />}
+  </section>
+
+  {features.length > 0 && (
+    <section aria-labelledby="features-h">
+      <h2 id="features-h">特長</h2>
+      <ul class="card-grid">
+        {features.map((f) => {
+          const img = media(f.image);
+          return (
+            <li class="card">
+              {img && <img src={img.src} alt={img.alt} width={img.width} height={img.height} loading="lazy" decoding="async" />}
+              <div class="card-body">
+                <h3>{f.title}</h3>
+                {f.text && <p class="pre">{f.text}</p>}
+              </div>
+            </li>
+          );
+        })}
+      </ul>
+    </section>
+  )}
+
+  {excerpt && (
+    <section aria-labelledby="about-h">
+      <h2 id="about-h">{aboutLabel}</h2>
+      <div class="prose" set:html={renderMarkdown(excerpt)} />
+      <p class="more"><a class="text-link" href="/about/">{aboutLabel}をくわしく見る</a></p>
+    </section>
+  )}
+
+  {hasHours && (
+    <section aria-labelledby="hours-h">
+      <h2 id="hours-h">営業時間</h2>
+      <Hours />
+    </section>
+  )}
+
+  {latest.length > 0 && (
+    <section aria-labelledby="news-h">
+      <h2 id="news-h">お知らせ</h2>
+      <ul class="news-list">
+        {latest.map((n) => (
+          <li>
+            <time datetime={n.date}>{formatDate(n.date)}</time>
+            <a href="/news/">{n.title}</a>
+          </li>
+        ))}
+      </ul>
+      <p class="more"><a class="text-link" href="/news/">お知らせ一覧</a></p>
+    </section>
+  )}
+
+  {pageModules.length > 0 && (
+    <section aria-labelledby="modules-h">
+      <h2 id="modules-h">ご案内</h2>
+      <ul class="link-grid">
+        {pageModules.map((m) => (<li><a class="link-card" href={`/${m.id}/`}>{m.name}</a></li>))}
+      </ul>
+    </section>
+  )}
+
+  {hasAccess && (
+    <section aria-labelledby="access-h">
+      <h2 id="access-h">アクセス</h2>
+      <LocationInfo summary />
+    </section>
+  )}
+
+  {ctaButtons.length > 0 && (
+    <section class="final-cta" aria-labelledby="cta-h">
+      <h2 id="cta-h">お問い合わせ</h2>
+      <CtaButtons />
+    </section>
+  )}
+</Base>

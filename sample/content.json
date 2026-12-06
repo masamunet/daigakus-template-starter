@@ -1,0 +1,942 @@
+{
+  "template": {
+    "id": "starter",
+    "version": "0.1.0"
+  },
+  "tenant": {
+    "slug": "sample",
+    "primaryHost": "sample.daigakus.com",
+    "formEndpoint": "https://app.daigakus.com/api/forms/sample"
+  },
+  "data": {
+    "design": {
+      "theme": "light",
+      "show_main_image": true
+    },
+    "features": {
+      "items": [
+        {
+          "title": "毎朝仕入れる魚",
+          "text": "その日に食べてほしいものだけを仕入れ、その日のうちにさばきます。",
+          "image": "photo-teishoku"
+        },
+        {
+          "title": "土鍋で炊くごはん",
+          "text": "契約農家さんのお米を、一釜ずつ炊いています。"
+        },
+        {
+          "title": "お子さま連れも歓迎",
+          "text": "取り分け皿やお子さま用の椅子をご用意しています。",
+          "image": "photo-interior"
+        }
+      ]
+    }
+  },
+  "site": {
+    "profile": {
+      "name": "まちの食堂 こめと",
+      "name_kana": "まちのしょくどう こめと",
+      "kind": "store",
+      "tagline": "毎朝仕入れる魚と、土鍋で炊くごはん。ほっとする定食をお出ししています。",
+      "description": "「まちの食堂 こめと」は、2012年に夫婦ではじめた小さな定食屋です。\n\nお米は契約農家さんの新米を、土鍋で一釜ずつ炊いています。魚は毎朝市場へ行って、その日に食べてほしいものだけを仕入れます。\n\n**ひとりでも、ご家族でも。** 仕事帰りにも、お子さま連れでも、気軽にお立ち寄りください。",
+      "main_image": "photo-hero"
+    },
+    "location": {
+      "postal_code": "000-0000",
+      "address": "東京都〇〇区〇〇 1-2-3 こめとビル 1F",
+      "access": "〇〇駅 東口から徒歩4分。商店街を入って2つ目の角、赤いのれんが目印です。\n専用駐車場が3台分あります（店の裏手）。",
+      "tel": "03-0000-0000",
+      "email": "info@example.com"
+    },
+    "business": {
+      "representative": "米田 一郎",
+      "established": "2012年6月",
+      "employees": "スタッフ 5名",
+      "business": "定食屋（昼定食・夜の一品料理・お持ち帰り弁当）",
+      "items": [
+        {
+          "label": "席数",
+          "value": "カウンター 6席 / テーブル 12席 / 小上がり 2卓（最大 8名）"
+        },
+        {
+          "label": "駐車場",
+          "value": "店の裏に 3台（無料）"
+        },
+        {
+          "label": "お子さま連れ",
+          "value": "歓迎です。お子さま用の椅子・取り分け皿あり。ベビーカーのまま入店できます"
+        },
+        {
+          "label": "お支払い",
+          "value": "現金、クレジットカード、交通系IC、QRコード決済"
+        },
+        {
+          "label": "禁煙・喫煙",
+          "value": "全席禁煙"
+        },
+        {
+          "label": "お持ち帰り",
+          "value": "お弁当・一部の定食は持ち帰りできます（要予約の場合あり）"
+        }
+      ]
+    },
+    "hours": {
+      "rows": [
+        {
+          "days": "月〜金",
+          "time": "ランチ 11:30〜14:30",
+          "note": "ラストオーダー 14:00"
+        },
+        {
+          "days": "月〜金",
+          "time": "夜 17:30〜21:00",
+          "note": "ラストオーダー 20:30"
+        },
+        {
+          "days": "土・日・祝",
+          "time": "11:30〜20:00",
+          "note": "通し営業。ラストオーダー 19:30"
+        }
+      ],
+      "holidays": "毎週水曜日、第3木曜日、年末年始",
+      "note": "売り切れ次第、早めに閉めることがあります。臨時休業は「お知らせ」でご案内します。"
+    },
+    "links": {
+      "map_url": "https://maps.google.com/?q=Tokyo",
+      "instagram": "https://www.instagram.com/example_komeito/",
+      "line": "https://line.me/R/ti/p/@example"
+    },
+    "news": {
+      "posts": [
+        {
+          "date": "2026-10-19",
+          "title": "10月27日（火）は臨時休業いたします",
+          "body": "仕入れ先の研修のため、**10月27日（火）** は終日お休みをいただきます。翌28日（水）は定休日、29日（木）から通常どおり11:30に営業します。ご迷惑をおかけしますが、よろしくお願いします。",
+          "pinned": true
+        },
+        {
+          "date": "2026-10-10",
+          "title": "秋の限定「きのこと鮭の炊き込みご飯定食」はじめました",
+          "body": "新米が届きました。土鍋で炊いた**きのこと鮭の炊き込みご飯**に、お味噌汁と小鉢が付いて 1,200円（税込）です。11月末までの予定です。",
+          "image": "photo-teishoku",
+          "pinned": false
+        },
+        {
+          "date": "2026-09-15",
+          "title": "お持ち帰り弁当の予約を受け付けています",
+          "body": "前日までにお電話をいただければ、5個から承ります。法事や会合のお弁当にもどうぞ。",
+          "pinned": false
+        },
+        {
+          "date": "2026-07-01",
+          "title": "Instagram を始めました",
+          "body": "毎日の日替わり定食と、仕入れた魚の写真を載せています。",
+          "pinned": false
+        }
+      ]
+    },
+    "faq": {
+      "intro": "お客様からよくいただくご質問です。ここにないことは、お電話でお気軽にどうぞ。",
+      "items": [
+        {
+          "question": "予約はできますか？",
+          "answer": "4名様以上のご来店は、お電話で予約をお受けしています。**3名様までは予約不要**ですが、混み合う時間帯（12:00〜13:00）は少しお待ちいただくことがあります。",
+          "category": "ご利用について"
+        },
+        {
+          "question": "小さな子ども連れでも大丈夫ですか？",
+          "answer": "もちろんです。小上がりのお座敷があり、ベビーカーのままお入りいただけます。お子さま用の椅子、取り分け用の小皿、小さめの器もご用意しています。",
+          "category": "ご利用について"
+        },
+        {
+          "question": "持ち帰りはできますか？",
+          "answer": "お弁当（唐揚げ弁当・焼き魚弁当など）と、一部の定食を持ち帰りできます。5個以上のご注文は、前日までにお電話でご予約ください。",
+          "category": "ご利用について"
+        },
+        {
+          "question": "駐車場はありますか？",
+          "answer": "店の裏手に3台分の無料駐車場があります。満車の場合は、近くのコインパーキングをご利用ください（サービス券は出せません）。",
+          "category": "ご利用について"
+        },
+        {
+          "question": "アレルギーに対応してもらえますか？",
+          "answer": "小麦・卵・乳・えびなどを使う料理が多く、**完全にアレルゲンを除くことは難しい**のが実情です。できる範囲で調整しますので、ご注文の前にスタッフへお伝えください。",
+          "category": "お料理について"
+        },
+        {
+          "question": "ごはんの量は変えられますか？",
+          "answer": "大盛り（+100円）と小盛り（±0円）を承ります。おかわりは一杯まで無料です。",
+          "category": "お料理について"
+        }
+      ]
+    },
+    "contact": {
+      "enabled": true,
+      "intro": "ご予約・団体でのご利用・お弁当のご注文などは、お電話が確実です。メールでも承ります。\n\n返信は営業日の翌日までにお送りします。",
+      "thanks": "お問い合わせありがとうございます。\n翌営業日までに、ご入力のメールアドレスへご返信します。"
+    },
+    "privacy": {
+      "enabled": true,
+      "body": "## 個人情報の取り扱いについて\n\nまちの食堂 こめと（以下「当店」）は、お問い合わせでお預かりした個人情報を、次の目的の範囲でのみ利用します。\n\n- お問い合わせへの返信・ご連絡\n- ご予約内容の確認\n\n### 第三者への提供\n\n法令に基づく場合を除き、ご本人の同意なく第三者へ提供しません。\n\n### 保管と削除\n\nお預かりした内容は、返信が完了したあと必要な期間のみ保管し、その後削除します。\n\n### 開示・訂正・削除のご請求\n\nご自身の個人情報の開示・訂正・削除をご希望の場合は、お問い合わせフォームまたはお電話でご連絡ください。\n\n（サンプルの文面です。実際の事業内容に合わせて見直してください。）"
+    },
+    "tokushoho": {
+      "enabled": false
+    },
+    "terms": {
+      "enabled": false
+    },
+    "cta": {
+      "primary": "tel",
+      "primary_label": "電話で予約",
+      "secondary": "form",
+      "secondary_label": "メールで問い合わせ",
+      "note": "お電話は 11:00〜21:00（水曜定休）。お席のご予約は 4名様からお受けします。"
+    }
+  },
+  "modules": [
+    {
+      "id": "menu",
+      "name": "メニュー",
+      "version": "1.0.0",
+      "schema": {
+        "sections": [
+          {
+            "key": "menu",
+            "label": "メニュー",
+            "fields": [
+              {
+                "key": "intro",
+                "type": "textarea",
+                "label": "ページの説明",
+                "max": 500
+              },
+              {
+                "key": "items",
+                "type": "list",
+                "label": "品目",
+                "max": 200,
+                "fields": [
+                  {
+                    "key": "name",
+                    "type": "text",
+                    "label": "名前",
+                    "required": true,
+                    "max": 100
+                  },
+                  {
+                    "key": "category",
+                    "type": "text",
+                    "label": "カテゴリ",
+                    "help": "例: ランチ、ドリンク、カット（任意）",
+                    "max": 40
+                  },
+                  {
+                    "key": "price",
+                    "type": "text",
+                    "label": "価格",
+                    "max": 60
+                  },
+                  {
+                    "key": "image",
+                    "type": "image",
+                    "label": "写真"
+                  },
+                  {
+                    "key": "description",
+                    "type": "textarea",
+                    "label": "説明",
+                    "max": 1000
+                  },
+                  {
+                    "key": "recommended",
+                    "type": "boolean",
+                    "label": "おすすめ",
+                    "default": false
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "data": {
+        "menu": {
+          "intro": "価格はすべて税込です。ごはん・お味噌汁・小鉢・お漬物が付きます。大盛り +100円。",
+          "items": [
+            {
+              "name": "日替わり定食",
+              "category": "日替わり定食",
+              "price": "950円（税込）",
+              "image": "photo-teishoku",
+              "description": "その日の主菜に小鉢が二つ。黒板に書いてある内容は日によって変わります。",
+              "recommended": true
+            },
+            {
+              "name": "鯖の塩焼き定食",
+              "category": "焼き魚定食",
+              "price": "1,100円（税込）",
+              "description": "脂ののった鯖を、注文を受けてから焼き上げます。大根おろし付き。",
+              "recommended": true
+            },
+            {
+              "name": "鮭の西京焼き定食",
+              "category": "焼き魚定食",
+              "price": "1,200円（税込）",
+              "description": "西京味噌に二日漬けた鮭を、焦げないようじっくり焼きます。"
+            },
+            {
+              "name": "ほっけの開き定食",
+              "category": "焼き魚定食",
+              "price": "1,300円（税込）",
+              "description": "大ぶりのほっけ。骨が少なく、お子さまにも食べやすい一品です。"
+            },
+            {
+              "name": "から揚げ定食",
+              "category": "揚げ物定食",
+              "price": "1,000円（税込）",
+              "description": "醤油と生姜に漬け込んだ鶏もも肉を、大きめに揚げています。5個入り。",
+              "recommended": true
+            },
+            {
+              "name": "ミックスフライ定食",
+              "category": "揚げ物定食",
+              "price": "1,300円（税込）",
+              "description": "海老フライ・白身魚・コロッケの盛り合わせ。タルタルソースは自家製です。"
+            },
+            {
+              "name": "きのこと鮭の炊き込みご飯定食",
+              "category": "季節の限定",
+              "price": "1,200円（税込）",
+              "description": "11月末までの限定です。土鍋で炊いた炊き込みご飯をお楽しみください。"
+            },
+            {
+              "name": "お子さま定食",
+              "category": "お子さま向け",
+              "price": "700円（税込）",
+              "description": "小さめの唐揚げ・卵焼き・ごはん・みかん。小学生までのお子さまが対象です。"
+            },
+            {
+              "name": "ごはんおかわり",
+              "price": "無料（一杯まで）"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "products",
+      "name": "お持ち帰り弁当",
+      "version": "1.0.0",
+      "schema": {
+        "sections": [
+          {
+            "key": "products",
+            "label": "商品情報",
+            "fields": [
+              {
+                "key": "intro",
+                "type": "textarea",
+                "label": "ページの説明",
+                "max": 500
+              },
+              {
+                "key": "items",
+                "type": "list",
+                "label": "商品",
+                "max": 200,
+                "fields": [
+                  {
+                    "key": "name",
+                    "type": "text",
+                    "label": "商品名",
+                    "required": true,
+                    "max": 100
+                  },
+                  {
+                    "key": "category",
+                    "type": "text",
+                    "label": "カテゴリ",
+                    "help": "同じカテゴリの商品をまとめて表示します（任意）",
+                    "max": 40
+                  },
+                  {
+                    "key": "price",
+                    "type": "text",
+                    "label": "価格",
+                    "help": "例: 1,980円（税込）",
+                    "max": 60
+                  },
+                  {
+                    "key": "image",
+                    "type": "image",
+                    "label": "写真"
+                  },
+                  {
+                    "key": "description",
+                    "type": "markdown",
+                    "label": "説明",
+                    "max": 3000
+                  },
+                  {
+                    "key": "url",
+                    "type": "url",
+                    "label": "購入・詳細ページの URL"
+                  },
+                  {
+                    "key": "sold_out",
+                    "type": "boolean",
+                    "label": "売り切れ",
+                    "default": false
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "data": {
+        "products": {
+          "intro": "前日までにお電話でご予約ください（5個から）。当日のお買い求めは、数に限りがあります。",
+          "items": [
+            {
+              "name": "から揚げ弁当",
+              "category": "お弁当",
+              "price": "750円（税込）",
+              "image": "photo-teishoku",
+              "description": "から揚げ5個・卵焼き・ごはん・お漬物。"
+            },
+            {
+              "name": "焼き魚弁当（鯖）",
+              "category": "お弁当",
+              "price": "850円（税込）",
+              "description": "鯖の塩焼きにひじきと小鉢が付きます。"
+            },
+            {
+              "name": "法事・会合用 仕出し弁当",
+              "category": "ご予約のお弁当",
+              "price": "1,500円（税込）〜",
+              "description": "人数とご予算に合わせて内容をご相談します。",
+              "sold_out": false
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "rooms",
+      "name": "小上がり・お座敷",
+      "version": "1.0.0",
+      "schema": {
+        "sections": [
+          {
+            "key": "rooms",
+            "label": "空室情報",
+            "fields": [
+              {
+                "key": "intro",
+                "type": "textarea",
+                "label": "ページの説明",
+                "max": 500
+              },
+              {
+                "key": "updated_on",
+                "type": "date",
+                "label": "情報の更新日",
+                "help": "サイトに「◯月◯日現在」と表示します（任意）"
+              },
+              {
+                "key": "items",
+                "type": "list",
+                "label": "部屋・物件",
+                "max": 200,
+                "fields": [
+                  {
+                    "key": "name",
+                    "type": "text",
+                    "label": "部屋名・物件名",
+                    "required": true,
+                    "max": 100
+                  },
+                  {
+                    "key": "status",
+                    "type": "select",
+                    "label": "状況",
+                    "default": "available",
+                    "options": [
+                      {
+                        "value": "available",
+                        "label": "空室あり"
+                      },
+                      {
+                        "value": "few",
+                        "label": "残りわずか"
+                      },
+                      {
+                        "value": "reservation",
+                        "label": "予約受付中"
+                      },
+                      {
+                        "value": "full",
+                        "label": "満室"
+                      },
+                      {
+                        "value": "preparing",
+                        "label": "準備中"
+                      }
+                    ]
+                  },
+                  {
+                    "key": "type",
+                    "type": "text",
+                    "label": "タイプ・間取り",
+                    "help": "例: ツイン、1LDK",
+                    "max": 60
+                  },
+                  {
+                    "key": "price",
+                    "type": "text",
+                    "label": "料金・賃料",
+                    "max": 60
+                  },
+                  {
+                    "key": "area",
+                    "type": "text",
+                    "label": "広さ・定員",
+                    "max": 60
+                  },
+                  {
+                    "key": "available_from",
+                    "type": "text",
+                    "label": "入居・利用可能日",
+                    "max": 60
+                  },
+                  {
+                    "key": "image",
+                    "type": "image",
+                    "label": "写真"
+                  },
+                  {
+                    "key": "description",
+                    "type": "textarea",
+                    "label": "説明",
+                    "max": 1000
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "data": {
+        "rooms": {
+          "intro": "お座敷は、4名様以上のご予約を優先してご案内しています。",
+          "updated_on": "2026-10-18",
+          "items": [
+            {
+              "name": "小上がり 4名席",
+              "status": "available",
+              "type": "お座敷（〜4名）",
+              "image": "photo-interior",
+              "description": "靴を脱いで上がるお席です。お子さま連れに人気です。"
+            },
+            {
+              "name": "小上がり 8名席（2卓つなぎ）",
+              "status": "few",
+              "type": "お座敷（〜8名）",
+              "description": "ご家族・ご親戚の集まりに。前日までにご予約ください。"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "schedule",
+      "name": "営業カレンダー・イベント",
+      "version": "1.0.0",
+      "schema": {
+        "sections": [
+          {
+            "key": "schedule",
+            "label": "スケジュール",
+            "fields": [
+              {
+                "key": "intro",
+                "type": "textarea",
+                "label": "ページの説明",
+                "max": 500
+              },
+              {
+                "key": "hide_past",
+                "type": "boolean",
+                "label": "終わった予定をサイトに表示しない",
+                "help": "公開した日より前の予定を表示しません",
+                "default": true
+              },
+              {
+                "key": "events",
+                "type": "list",
+                "label": "予定",
+                "max": 300,
+                "fields": [
+                  {
+                    "key": "date",
+                    "type": "date",
+                    "label": "日付",
+                    "required": true
+                  },
+                  {
+                    "key": "time",
+                    "type": "text",
+                    "label": "時間",
+                    "help": "例: 10:00〜12:00",
+                    "max": 60
+                  },
+                  {
+                    "key": "title",
+                    "type": "text",
+                    "label": "タイトル",
+                    "required": true,
+                    "max": 100
+                  },
+                  {
+                    "key": "place",
+                    "type": "text",
+                    "label": "場所",
+                    "max": 100
+                  },
+                  {
+                    "key": "status",
+                    "type": "select",
+                    "label": "状況",
+                    "default": "none",
+                    "options": [
+                      {
+                        "value": "none",
+                        "label": "表示しない"
+                      },
+                      {
+                        "value": "open",
+                        "label": "受付中"
+                      },
+                      {
+                        "value": "few",
+                        "label": "残りわずか"
+                      },
+                      {
+                        "value": "full",
+                        "label": "満席"
+                      },
+                      {
+                        "value": "closed",
+                        "label": "受付終了"
+                      },
+                      {
+                        "value": "canceled",
+                        "label": "中止"
+                      }
+                    ]
+                  },
+                  {
+                    "key": "description",
+                    "type": "textarea",
+                    "label": "説明",
+                    "max": 1000
+                  },
+                  {
+                    "key": "url",
+                    "type": "url",
+                    "label": "詳細・申込みページの URL"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "data": {
+        "schedule": {
+          "intro": "臨時休業や特別営業の日をお知らせします。",
+          "hide_past": true,
+          "events": [
+            {
+              "date": "2026-10-27",
+              "title": "臨時休業（研修のため）",
+              "status": "closed",
+              "description": "終日お休みです。翌28日は定休日、29日から通常営業します。"
+            },
+            {
+              "date": "2026-11-03",
+              "time": "11:30〜15:00",
+              "title": "文化の日 お昼のみ営業",
+              "status": "open",
+              "description": "夜の営業はお休みし、お昼のみ営業します。"
+            },
+            {
+              "date": "2026-11-23",
+              "time": "11:30〜",
+              "title": "新米まつり（ごはん大盛り無料）",
+              "status": "open",
+              "description": "新米の炊き立てを、大盛り無料でお出しします。"
+            },
+            {
+              "date": "2026-12-31",
+              "title": "年内は最終営業日",
+              "status": "none",
+              "description": "1月4日から通常営業します。"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "coupons",
+      "name": "クーポン",
+      "version": "1.0.0",
+      "schema": {
+        "sections": [
+          {
+            "key": "coupons",
+            "label": "クーポン",
+            "fields": [
+              {
+                "key": "intro",
+                "type": "textarea",
+                "label": "ページの説明",
+                "max": 500
+              },
+              {
+                "key": "items",
+                "type": "list",
+                "label": "クーポン",
+                "max": 50,
+                "fields": [
+                  {
+                    "key": "title",
+                    "type": "text",
+                    "label": "タイトル",
+                    "required": true,
+                    "max": 100
+                  },
+                  {
+                    "key": "description",
+                    "type": "markdown",
+                    "label": "内容",
+                    "max": 1000
+                  },
+                  {
+                    "key": "valid_until",
+                    "type": "date",
+                    "label": "有効期限"
+                  },
+                  {
+                    "key": "image",
+                    "type": "image",
+                    "label": "画像"
+                  },
+                  {
+                    "key": "url",
+                    "type": "url",
+                    "label": "詳細ページの URL"
+                  },
+                  {
+                    "key": "note",
+                    "type": "text",
+                    "label": "注意事項",
+                    "max": 100
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "data": {
+        "coupons": {
+          "intro": "ご来店時にスタッフへ画面をお見せください。",
+          "items": [
+            {
+              "title": "ドリンク1杯サービス",
+              "description": "夜のご来店で、**ビールまたはソフトドリンク**を1杯サービスします。",
+              "valid_until": "2026-12-31",
+              "note": "お一人様1回まで"
+            },
+            {
+              "title": "お子さまデザート",
+              "description": "お子さま定食のご注文でデザートを一品サービス。",
+              "valid_until": "2026-11-30"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "works",
+      "name": "ケータリング実績",
+      "version": "1.0.0",
+      "schema": {
+        "sections": [
+          {
+            "key": "works",
+            "label": "事例紹介",
+            "fields": [
+              {
+                "key": "intro",
+                "type": "textarea",
+                "label": "ページの説明",
+                "max": 500
+              },
+              {
+                "key": "items",
+                "type": "list",
+                "label": "事例",
+                "max": 200,
+                "fields": [
+                  {
+                    "key": "title",
+                    "type": "text",
+                    "label": "タイトル",
+                    "help": "例: 築40年の木造住宅をフルリノベーション",
+                    "required": true,
+                    "max": 100
+                  },
+                  {
+                    "key": "category",
+                    "type": "text",
+                    "label": "カテゴリ",
+                    "help": "例: 新築、リフォーム、ロゴデザイン、企業イベント（任意）",
+                    "max": 40
+                  },
+                  {
+                    "key": "date",
+                    "type": "date",
+                    "label": "時期",
+                    "help": "完成日・制作日・開催日など（任意）"
+                  },
+                  {
+                    "key": "client",
+                    "type": "text",
+                    "label": "お客様・場所",
+                    "help": "例: 東京都世田谷区 S 様邸（任意）",
+                    "max": 100
+                  },
+                  {
+                    "key": "image",
+                    "type": "image",
+                    "label": "メイン写真"
+                  },
+                  {
+                    "key": "image2",
+                    "type": "image",
+                    "label": "写真 2"
+                  },
+                  {
+                    "key": "image3",
+                    "type": "image",
+                    "label": "写真 3"
+                  },
+                  {
+                    "key": "image4",
+                    "type": "image",
+                    "label": "写真 4"
+                  },
+                  {
+                    "key": "summary",
+                    "type": "textarea",
+                    "label": "概要",
+                    "help": "一覧に表示する短い説明",
+                    "max": 300
+                  },
+                  {
+                    "key": "body",
+                    "type": "markdown",
+                    "label": "詳しい説明",
+                    "help": "ご要望・工夫した点・お客様の声など",
+                    "max": 10000
+                  },
+                  {
+                    "key": "details",
+                    "type": "textarea",
+                    "label": "データ",
+                    "help": "1 行に「項目: 内容」で書くと表にします（例: 工期: 3か月）",
+                    "max": 2000
+                  },
+                  {
+                    "key": "url",
+                    "type": "url",
+                    "label": "関連ページの URL"
+                  },
+                  {
+                    "key": "featured",
+                    "type": "boolean",
+                    "label": "おすすめ（トップページなどで目立たせる）",
+                    "default": false
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "data": {
+        "works": {
+          "intro": "お弁当や仕出しの実績をご紹介します。",
+          "items": [
+            {
+              "title": "法事のお弁当 30名様",
+              "category": "仕出し",
+              "date": "2026-09-13",
+              "client": "〇〇区 個人のお客様",
+              "image": "photo-owner",
+              "image2": "photo-teishoku",
+              "summary": "ご法事の席に、30名分の仕出し弁当をお届けしました。",
+              "body": "ご予算とご年配の方が多いことに合わせて、**揚げ物を控えめ**にした内容にしました。\n\n- 焼き魚・煮物・炊き込みご飯\n- お茶のご用意も可能",
+              "details": "人数: 30名\n予算: 1人 1,500円\n準備期間：1週間",
+              "featured": true
+            },
+            {
+              "title": "町内会のお祭りで炊き出し",
+              "category": "イベント",
+              "date": "2026-05-24",
+              "client": "〇〇町内会",
+              "summary": "唐揚げとおにぎりを400食、炊き出しでお出ししました。"
+            },
+            {
+              "title": "近所の会社へ会議弁当",
+              "category": "仕出し",
+              "date": "2026-02-10",
+              "client": "〇〇株式会社 様",
+              "summary": "会議室へ12名分のお弁当をお届けしました。",
+              "details": "人数: 12名"
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "media": {
+    "photo-hero": {
+      "src": "/media/photo-hero.jpg",
+      "width": 1600,
+      "height": 900,
+      "alt": "焼き魚や冷奴、ごはん、お味噌汁が並んだ和定食のお膳"
+    },
+    "photo-teishoku": {
+      "src": "/media/photo-teishoku.jpg",
+      "width": 1600,
+      "height": 1110,
+      "alt": "鶏の煮物に雑穀ごはんと小鉢が付いた日替わり定食"
+    },
+    "photo-interior": {
+      "src": "/media/photo-interior.jpg",
+      "width": 1600,
+      "height": 1204,
+      "alt": "木のカウンターと小上がりのお座敷がある店内"
+    },
+    "photo-owner": {
+      "src": "/media/photo-owner.jpg",
+      "width": 1600,
+      "height": 1066,
+      "alt": "厨房で料理をする店主の後ろ姿"
+    }
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "id": "starter",
+  "name": "スターター",
+  "version": "0.1.0",
+  "description": "テンプレート制作用のひな形。ここをあなたのテンプレートの説明に書き換えてください",
+  "contract": 2,
+  "modules": [],
+  "schema": {
+    "sections": [
+      {
+        "key": "design",
+        "label": "デザイン",
+        "fields": [
+          {
+            "key": "theme",
+            "type": "select",
+            "label": "配色",
+            "default": "light",
+            "options": [
+              { "value": "light", "label": "明るい灰色" },
+              { "value": "warm", "label": "暖色" },
+              { "value": "cool", "label": "寒色" }
+            ]
+          },
+          {
+            "key": "show_main_image",
+            "type": "boolean",
+            "label": "トップにメイン画像を表示する",
+            "help": "基本情報で設定したメイン画像をトップページに大きく表示します",
+            "default": true
+          }
+        ]
+      },
+      {
+        "key": "features",
+        "label": "特長",
+        "fields": [
+          {
+            "key": "items",
+            "type": "list",
+            "label": "特長（最大3つ）",
+            "max": 3,
+            "help": "トップページに「特長」として並べます",
+            "fields": [
+              { "key": "title", "type": "text", "label": "見出し", "required": true, "max": 30 },
+              { "key": "text", "type": "textarea", "label": "説明", "max": 200 },
+              { "key": "image", "type": "image", "label": "写真" }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

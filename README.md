@@ -27,6 +27,7 @@ GitHub の **「Use this template」** から自分のリポジトリを作成�
 cd <your-template-repo>
 pnpm install --ignore-scripts   # 審査と同じ入れ方（依存のビルドスクリプトは動かしません）
 pnpm dev                        # http://localhost:4321 でプレビュー（左下の「見本」で業種別の見本・崩れやすい場合に切り替え）
+DAIGAKUS_API_KEY=dgk_… pnpm dev --site my-shop   # 公開中のサイトの内容で表示（自分のサイト・承認済みのお客様だけ。GUIDE.md §4.2）
 ```
 
 1. `template.json` の `id`（英小文字・数字・ハイフン）・`name`・`description` を、あなたのテンプレートのものに変えます。`sample/*.json` の `template.id` も同じ値にします

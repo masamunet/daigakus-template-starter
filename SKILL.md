@@ -54,6 +54,7 @@ description: daigakus.com のホームページテンプレート（Astro）を�
 - **外部読み込みの排除**: Google Fonts・CDN の CSS/JS・外部スクリプト・Google マップ iframe 等はすべて削除し、npm パッケージ（`@fontsource/*` 等）や `public/` へのローカル同梱、または公式部品（`MapEmbed` / `ExternalEmbed`）へ置換する
 - **フォームの差し替え**: 既存の問い合わせフォーム（Contact Form 7・Formrun 等）を `tenant.formEndpoint` へのネイティブ POST 契約に置き換える
 - **不足ページの補完**: 既存サイトに無い場合でも、`/news/`・`/about/`・条件付き `/faq/`・`/contact/`・`/legal/*`・追加モジュール・`createContract2Extras` を必ず組み込む
+- **元のサイトが daigakus.com で公開済みなら**: `DAIGAKUS_API_KEY=… pnpm dev --site <スラッグ>` で、最後に公開した内容（文言・写真・モジュール）を表示しながら作る（SDK 0.7.0 以降。古ければ `pnpm update-sdk`）。`template.json` で増やした項目・合わない値は仮の値で表示され、切替バーに一覧が出るので、新しい項目には既定値か空のときの表示を用意する。**お客様の内容を `sample/*.json` に書き写さない**（`sample/` は提出物に入る。`sample/` は架空の内容のまま）
 
 ## 絶対に守る決まり
 
@@ -83,6 +84,7 @@ description: daigakus.com のホームページテンプレート（Astro）を�
 | コマンド | すること |
 | --- | --- |
 | `pnpm dev [--sample 名前 \| --preset id \| --edge 種類]` | プレビュー。左下の切替バーで見本・デザイン設定を切り替え（`--no-toolbar` でなし） |
+| `pnpm dev --site スラッグ` | 公開中のサイトの最後に公開した内容で表示（`DAIGAKUS_API_KEY`。持ち主・承認済みの代理店のサイトだけ）。お客様の内容を `sample/` に書き写さない |
 | `pnpm check` | 提出前の静的検査＋すべての sample の検証＋`astro check` |
 | `pnpm build` | すべての sample で審査と同じテストビルド。必須ページ・フォーム・外部読み込みを検査 |
 | `pnpm pack:zip` | 検査とテストビルドのあと `submit/<id>-<version>.zip` を作る |

@@ -100,8 +100,8 @@ packages:
     engines: {node: '>=18'}
 
   '@daigakus/shared@file:vendor/daigakus-shared.tgz':
-    resolution: {integrity: sha512-sRxvgK5zBOAit5hRCSrAwDhvjaS2D6lnwFkGYNgdz3uhI39Kb12p8G3Jypaawxyk1kX9fg2GQVJQu/XGMew8yQ==, tarball: file:vendor/daigakus-shared.tgz}
-    version: 0.6.1
+    resolution: {integrity: sha512-D37q8BvdpTGiN1mGypvGtBPd/ymdE+bvnf6IjIs2ku1fxv472+V+CmVG2jl5jfahRTfVeoVq/iP+fdAuKfWx3Q==, tarball: file:vendor/daigakus-shared.tgz}
+    version: 0.7.0
     hasBin: true
 
   '@emmetio/abbreviation@2.3.3':

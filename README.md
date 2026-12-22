@@ -42,7 +42,7 @@ pnpm pack:zip   # 検査とテストビルドのあと、submit/<id>-<version>.z
 pnpm upload     # （任意）DAIGAKUS_API_KEY を設定して CLI から直接アップロード
 ```
 できた zip は、代理店の管理画面（`/partner`）の「新規提出」または `pnpm upload`（要 API キー: `/partner/api-keys`）から提出します（プロ・MAX のお客様は、ご自身の管理画面 `/app/template`、または `/app/template/api-keys` で発行した API キーを使って `pnpm upload` で直接アップロードすることもできます）。
-SDK を最新化したいときは `pnpm update-sdk && pnpm install --ignore-scripts` を実行してください。
+SDK を最新化したいときは `pnpm update-sdk` を実行してください（`pnpm-lock.yaml` も合わせて更新されます）。
 
 ## 中身
 | パス | 内容 |

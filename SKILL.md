@@ -59,7 +59,7 @@ description: daigakus.com のホームページテンプレート（Astro）を�
 ## 絶対に守る決まり
 
 1. **`contract` は `2`**。省略すると旧形式になり `site` と `modules` が届かない
-2. **必須ページを出す**: `/`・`/news/`・`/about/` は常に。`/faq/` は `site.faq.items` が 1 件以上のとき、`/contact/` は `site.contact.enabled` のとき、`/legal/privacy/`・`/legal/terms/`・`/legal/tokushoho/` はそれぞれ `enabled` のとき。記事（`/articles/`）と独自ページ（`customPages`）は `createContract2Extras(doc, site)`（`@daigakus/shared/render`）で出し、独自ページの公開状態（`published` / `unlisted` / `draft`）に応じて出力・メニュー・`sitemap.xml`・`noindex` を連動させる。条件を満たさないページは出さず、ナビからも消す
+2. **必須ページを出す**: `/`・`/news/`・`/about/` は常に。`/faq/` は `site.faq.items` が 1 件以上のとき、`/contact/` は `site.contact.enabled` のとき、`/legal/privacy/`・`/legal/terms/`・`/legal/tokushoho/` はそれぞれ `enabled` のとき。記事（`/articles/`）と独自ページ（`customPages`）は `createContract2Extras(doc, site)`（`@daigakus/shared/render`）で出し、独自ページの公開状態（`published` / `unlisted` / `draft`）に応じて出力・メニュー・`sitemap.xml`・`noindex` を連動させる。条件を満たさないページは出さず、ナビからも消す。独自ページを出せるなら `template.json` に `"freePages": true`（テンプレートが自分で使う一番上の URL があれば `{ "reservedSlugs": [...] }`）を書く。お客様が作ったページはテンプレートのページの後ろに並べ、`.dg-page` の `--dg-*` 変数でテンプレートの色・書体に合わせる
 3. **追加されたモジュールをすべて出す**。`template.json` の `modules` に書いたものは専用デザイン、それ以外は `moduleDisplaySections()` の汎用表示（`src/components/modules/Generic.astro`）。標準ページと衝突する id（`RESERVED_MODULE_SLUGS`）はページを作らない。`BANNER_MODULES`（`notice`）はページを作らず、レイアウトで全ページの上部に `noticeBanner` を出す
 4. **問い合わせフォームの契約を変えない**: `method="post"`、`action` は `tenant.formEndpoint`、name は `name`・`email`・`phone`・`subject`・`body` と、ボット対策の見えない `website`
 5. **外部の JS・CSS・フォント・iframe を読み込まない**。必要なものは同梱する。地図埋め込み・解析タグも不可
@@ -124,6 +124,7 @@ description: daigakus.com のホームページテンプレート（Astro）を�
 | `/faq/ が出力されていません` など | そのページを出す条件（`site.faq.items` など）を満たす sample で出力していない |
 | `外部のファイルを読み込んでいます` | フォント・JS を同梱し、相対パスで読み込む |
 | `pnpm-workspace.yaml は同梱できません` | 削除する。`pnpm install --ignore-scripts` を使う（`pnpm pack:zip` も自動で除外する） |
+| `pnpm-lock.yaml` の SDK の検証値（integrity）が合わない | `pnpm update-sdk` か `pnpm install --no-frozen-lockfile --ignore-scripts` を実行して zip を作り直す（CI と判断された環境の pnpm は lockfile を直さずに終わることがある） |
 | SDK が配布物と一致しない | スターターパックの `vendor/` をそのまま使う。古い場合は `pnpm update-sdk`（または新しいスターターパックの `vendor/` に差し替え）を実行して `pnpm install --ignore-scripts` |
 
 ## してはいけないこと

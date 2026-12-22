@@ -92,7 +92,7 @@ SDK（`vendor/daigakus-shared.tgz`）に入っているコマンド `daigakus-te
 | `daigakus-template check [--typecheck]` | `pnpm check` | 提出前の検査（ファイル構成・package.json・lockfile・template.json・すべての sample）。`--typecheck` で `astro check` も |
 | `daigakus-template pack [--no-build]` | `pnpm pack:zip` | 検査とテストビルドのあと、提出用の `submit/<id>-<version>.zip` を作る |
 | `daigakus-template upload [--file <zip>]` | `pnpm upload` | 作った zip を API キー（`DAIGAKUS_API_KEY`）で直接アップロードする |
-| `daigakus-template update-sdk` | `pnpm update-sdk` | 最新の SDK（`vendor/daigakus-shared.tgz`）を取得して差し替える |
+| `daigakus-template update-sdk` | `pnpm update-sdk` | 最新の SDK（`vendor/daigakus-shared.tgz`）を取得して差し替え、`pnpm-lock.yaml` も合わせる |
 | `daigakus-template schema` | | 標準セクションと標準モジュールの項目一覧（Markdown） |
 
 共通のオプション: `--date YYYY-MM-DD`（ビルド日を固定。ピン留めお知らせの期限の確認などに使う）。
@@ -185,6 +185,7 @@ my-template/
 | `version` | `x.y.z`。**同じバージョンは中身を変えられません**。直したら版を上げて提出し直します |
 | `contract` | `2` にします（標準セクションとモジュールを受け取る形）。省略すると旧形式（1）になり、`site` と `modules` が届きません |
 | `modules` | 専用のデザインで表示するモジュールの id（任意）。ここに無いモジュールも、汎用表示で必ず出します（§9） |
+| `freePages` | お客様が管理画面の「追加ページ」で作るページを、ヘッダーとフッターの間に出せるかどうか（任意）。`true` か `{ "reservedSlugs": ["services", "price"] }`。`reservedSlugs` にはテンプレートが自分で使う一番上の URL を書きます（お客様はその名前のページを一番上には作れません。`news`・`about` などの標準ページとモジュールの id は書かなくても守られます）。書かないと、お客様の画面に「追加ページ」は出ません。スターターは対応済みで `true` です（docs/65） |
 | `schema` | テンプレート独自の入力欄（見た目・独自コンテンツ）。`sections`（`key`・`label`・`fields`）の配列 |
 
 ### 入力欄の型
@@ -260,7 +261,7 @@ contract 2 のテンプレートは、次のページを必ず出力します。
 | `/tools/` | `site.tools.items` が 1 件以上 | 外部ツール（フォーム・予約・EC。プロ・MAX。`ExternalEmbed`。docs/27） |
 | `/{モジュールの id}/` | 追加されたモジュールごと | モジュールのページ（§9） |
 | `/articles/`・`/articles/{slug}/` | 記事モジュール（`articles`）が有効 | 記事一覧と記事詳細（`createContract2Extras` が生成） |
-| `/{独自ページのスラッグ}/` | お客様が作成した独自ページ（`published` / `unlisted`） | ブロックページ（`createContract2Extras` が生成。`draft` は非出力、`unlisted` は `noindex`・メニュー/sitemap 除外） |
+| `/{独自ページのスラッグ}/` | `freePages` を宣言していて、お客様が作成した追加ページ（`published` / `unlisted`） | ブロックページ（`createContract2Extras` が生成。`draft` は非出力、`unlisted` は `noindex`・メニュー/sitemap 除外） |
 
 推奨: `/404.html`・`/sitemap.xml`・`/robots.txt`・`/rss.xml`、OGP と canonical、構造化データ（JSON-LD）。スターターはすべて入っています。
 出す条件を満たさないページは出力せず、ナビゲーションからも消します。`daigakus-template build` は出力にこれらのページがあるかを検査します。
@@ -368,6 +369,7 @@ CLI（`pnpm upload`）を使う場合は、あらかじめ管理画面から API
 | `pnpm-workspace.yaml は同梱できません` | pnpm が自動で作った設定です。削除するか、`pnpm pack:zip` で zip を作れば自動で外れます。次から `pnpm install --ignore-scripts` を使います |
 | `vendor/daigakus-shared.tgz が配布した SDK と一致しません` | スターターパックに入っていた SDK をそのまま使ってください。古いスターターパックを使っている場合は、`pnpm update-sdk`（または新しいスターターパックの `vendor/` で差し替え）を実行し、`pnpm install --ignore-scripts` をやり直します |
 | `pnpm-lock.yaml の lockfileVersion は '9.0'` | pnpm 9 以上で `pnpm install` し直します |
+| `pnpm-lock.yaml にある @daigakus/shared の検証値（integrity）が … と合いません` | SDK を差し替えたあと lockfile が古いままです。`pnpm update-sdk` を実行するか、`pnpm install --no-frozen-lockfile --ignore-scripts` を実行してから zip を作り直します |
 | `content.json does not satisfy template.json` | sample の `data` が template.json の `schema` と合っていません。`pnpm check` で場所が分かります |
 | `/faq/ が出力されていません` など | 出す条件（§8）を満たす sample で、そのページを出力していません |
 | `外部のファイルを読み込んでいます` | フォントや JS をテンプレートに同梱し、相対パスで読み込みます |

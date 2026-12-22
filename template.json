@@ -4,6 +4,7 @@
   "version": "0.1.0",
   "description": "テンプレート制作用のひな形。ここをあなたのテンプレートの説明に書き換えてください",
   "contract": 2,
+  "freePages": true,
   "modules": [],
   "schema": {
     "sections": [

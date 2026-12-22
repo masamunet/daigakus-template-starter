@@ -71,9 +71,9 @@ Google マップや SNS、予約サイト・ネットショップなど外部の
 | `site.links.instagram` | Instagram | URL |  |
 | `site.links.x` | X（旧 Twitter） | URL |  |
 | `site.links.facebook` | Facebook | URL |  |
-| `site.links.line` | LINE 公式アカウント | URL |  |
+| `site.links.line` | LINE 公式アカウント | 文字（1 行） | 200 字まで |
 | `site.links.youtube` | YouTube | URL |  |
-| `site.links.tiktok` | TikTok | URL |  |
+| `site.links.tiktok` | TikTok | 文字（1 行） | 200 字まで |
 | `site.links.others` | その他のリンク | リスト | 最大 10 件 |
 | `site.links.others[].label` | 表示名 | 文字（1 行） | 必須、40 字まで |
 | `site.links.others[].url` | URL | URL | 必須 |
@@ -287,6 +287,21 @@ content.json の `modules[]` に、テナントが追加した順で入ります
 | `data.works.items[].url` | 関連ページの URL | URL |  |
 | `data.works.items[].featured` | おすすめ（トップページなどで目立たせる） | はい / いいえ | 既定 false |
 
+### お客様の声（`voices`）
+
+サービスや商品をご利用いただいたお客様の声（感想・口コミ）を、お名前やご利用内容・写真付きで紹介します。必ずご本人の了承を得て掲載してください。
+
+| キー | 項目 | 型 | 制約 |
+| --- | --- | --- | --- |
+| `data.voices.intro` | ページの説明 | 文字（複数行） | 500 字まで |
+| `data.voices.items` | 声 | リスト | 最大 100 件 |
+| `data.voices.items[].text` | 声 | 文字（複数行） | 必須、600 字まで |
+| `data.voices.items[].name` | お客様 | 文字（1 行） | 60 字まで |
+| `data.voices.items[].service` | ご利用の内容 | 文字（1 行） | 60 字まで |
+| `data.voices.items[].image` | 写真 | 画像（media_id） |  |
+| `data.voices.items[].date` | 時期 | 日付（YYYY-MM-DD） |  |
+| `data.voices.items[].featured` | おすすめ（トップページなどで目立たせる） | はい / いいえ | 既定 false |
+
 ### フォトギャラリー（`gallery`）
 
 店内・作品・施工例・活動の様子などの写真を、左右に動かして見られるスライドで紹介します。アルバム名を付けると、アルバムごとに分けて表示します。
@@ -402,3 +417,4 @@ YouTube プレイリスト、Apple Music プレイリスト、Amazon ストア�
 ## モジュールに使えない id（標準ページと衝突するもの）
 
 `about`、`access`、`api`、`app`、`assets`、`company`、`contact`、`faq`、`index`、`legal`、`media`、`news`、`privacy`、`search`、`services`、`sitemap`、`terms`、`tokushoho`、`tools`
+
